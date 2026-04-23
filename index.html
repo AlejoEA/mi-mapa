@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Crianza y Consejería</title>
+    <style>
+        :root {
+            --bg: #0f1117;
+            --card-bg: #1a1d27;
+            --text: #e8eaf6;
+            --accent: #4a7fa5;
+        }
+
+        body { 
+            background-color: var(--bg); 
+            color: var(--text); 
+            font-family: 'Segoe UI', sans-serif; 
+            padding: 15px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 { text-align: center; color: #fff; font-size: 2.2rem; margin-bottom: 5px; }
+        p.subtitle { color: #9fa8c7; margin-bottom: 30px; text-align: center; font-size: 1.2rem; }
+
+        .container { width: 100%; max-width: 700px; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            border: 1px solid #2e3350;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover { border-color: var(--accent); background: #22263a; }
+
+        .card-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1.4rem; /* Letra grande */
+            font-weight: 600;
+        }
+
+        .header-content { display: flex; align-items: center; gap: 15px; }
+
+        .emoji { font-size: 2rem; }
+
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #11141d;
+        }
+
+        .card.open .card-content { max-height: 1000px; }
+        .card.open { border-color: var(--accent); }
+
+        .card-body {
+            padding: 20px;
+            font-size: 1.2rem; /* Texto muy legible */
+            line-height: 1.7;
+            color: #ced4da;
+            border-top: 1px solid #2e3350;
+        }
+
+        .card-body strong { color: #fff; }
+
+        .arrow { font-size: 1.2rem; color: var(--accent); transition: transform 0.3s; }
+        .card.open .arrow { transform: rotate(180deg); }
+
+        ul { padding-left: 20px; margin: 10px 0; }
+        li { margin-bottom: 10px; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .card-header { font-size: 1.2rem; }
+            .card-body { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Guía de Crianza Sana 👨‍👩‍👧‍👦</h1>
+    <p class="subtitle">Manual de Consejería y Pastoreo del Corazón</p>
+
+    <div class="container">
+
+        <div class="card" onclick="this.classList.toggle('open')">
+            <div class="card-header">
+                <div class="header-content">
+                    <span class="emoji">💑</span>
+                    <span>Pareja vs. Padres</span>
+                </div>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="card-body">
+                    <strong>¡Cuidado con el hijocentrismo!</strong> 🚨 <br><br>
+                    Muchos padres descuidan su comunicación e intimidad al enfocarse solo en el bebé. El hijo no debe ser un distractor de las crisis de pareja, sino un fruto del amor. ¡Recuerden que antes de ser papás, fueron pareja! 🥂
+                </div>
+            </div>
+        </div>
+
+        <div class="card" onclick="this.classList.toggle('open')">
+            <div class="card-header">
+                <div class="header-content">
+                    <span class="emoji">🛡️</span>
+                    <span>Pilares de la Identidad</span>
+                </div>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="card-body">
+                    Para que un niño sea un adulto sano, necesita llenar su "tanque emocional" con:
+                    <ul>
+                        <li><strong>❤️ Sentimiento de Amor:</strong> Sentirse amado por ser quien es, no por lo que hace.</li>
+                        <li><strong>💎 Sentimiento de Valor:</strong> Saber que es alguien digno de respeto.</li>
+                        <li><strong>💪 Sentimiento de Suficiencia:</strong> Sentirse capaz y útil ("yo puedo hacerlo").</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" onclick="this.classList.toggle('open')">
+            <div class="card-header">
+                <div class="header-content">
+                    <span class="emoji">🐑</span>
+                    <span>Pastorear el Corazón</span>
+                </div>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="card-body">
+                    No solo busques cambiar la conducta externa (el "qué"). Debes buscar el <strong>"por qué"</strong>. 🧐 <br><br>
+                    La disciplina no es control, es enseñanza. Cuando un niño entiende el motivo de sus actos, desarrolla conciencia propia en lugar de solo miedo al castigo. 📖
+                </div>
+            </div>
+        </div>
+
+        <div class="card" onclick="this.classList.toggle('open')">
+            <div class="card-header">
+                <div class="header-content">
+                    <span class="emoji">🔨</span>
+                    <span>Disciplina con Dignidad</span>
+                </div>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="card-body">
+                    <strong>¡Disciplina ≠ Castigo!</strong> 🚫 <br><br>
+                    El castigo suele ser denigrante y genera sentimientos de "soy malo". La disciplina sana promueve la autonomía y la seguridad. Es mejor enseñar consecuencias naturales que usar la violencia física o verbal. 🤝
+                </div>
+            </div>
+        </div>
+
+        <div class="card" onclick="this.classList.toggle('open')">
+            <div class="card-header">
+                <div class="header-content">
+                    <span class="emoji">👵</span>
+                    <span>Conflictos Comunes</span>
+                </div>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="card-body">
+                    En la consejería solemos ver:
+                    <ul>
+                        <li><strong>👵 Interferencia de abuelos:</strong> Especialmente cuando hay dependencia económica.</li>
+                        <li><strong>🏫 Desacuerdos con la escuela:</strong> Diferencias en los métodos de crianza.</li>
+                        <li><strong>🆘 Agotamiento:</strong> Padres que no tienen redes de apoyo y se sienten solos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <p style="margin-top: 30px; color: #6b75a0;">Toca cualquier cuadro para ver más ✨</p>
+
+</body>
+</html>
